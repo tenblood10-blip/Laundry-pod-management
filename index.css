@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: #071029;
+}
+
+/* Receipt 58mm thermal print - 1 struk = 1 halaman */
+@media print {
+  @page {
+    size: 58mm auto;
+    margin: 0;
+  }
+  body {
+    margin: 0;
+    background: #fff !important;
+  }
+  body * {
+    visibility: hidden;
+    page-break-before: avoid;
+    page-break-after: avoid;
+    break-before: avoid;
+    break-after: avoid;
+  }
+  .receipt-print,
+  .receipt-print * {
+    visibility: visible;
+    page-break-before: avoid;
+    page-break-after: avoid;
+    break-before: avoid;
+    break-after: avoid;
+  }
+  .receipt-print {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 58mm;
+    margin: 0;
+    padding: 2mm;
+    background: #fff;
+    color: #000;
+    font-size: 11px;
+    line-height: 1.2;
+  }
+}
+
+@keyframes bag-slide {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(78%);
+  }
+}
+.animate-bag-slide {
+  animation: bag-slide 2.2s linear forwards;
+}
+
+@keyframes bag-drop {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(46px);
+    opacity: 0.4;
+  }
+}
+.animate-bag-drop {
+  animation: bag-drop 0.9s ease-in forwards;
+}
